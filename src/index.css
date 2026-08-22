@@ -1,0 +1,323 @@
+/* ==========================================================================
+   STITCH THEME: OBSIDIAN EMBER (stitch_ayush_gupta_premium_portfolio)
+   Aesthetic: Cinematic Dark Stealth, High-Luminosity Orange Ember Accents
+   Source: stitch_ayush_gupta_premium_portfolio/DESIGN.md
+   ========================================================================== */
+
+:root {
+  /* Surface & Canvas Colors */
+  --bg-dark: #0e0e0e;
+  --bg-surface: #131313;
+  --bg-surface-low: #1c1b1b;
+  --bg-surface-container: #201f1f;
+  --bg-card: rgba(32, 31, 31, 0.70);
+  --bg-card-hover: rgba(42, 42, 42, 0.88);
+  --bg-glass: rgba(255, 255, 255, 0.03);
+  --bg-glass-heavy: rgba(14, 14, 14, 0.94);
+
+  /* Glass & Accent Borders */
+  --border-subtle: rgba(169, 138, 125, 0.18);
+  --border-accent: rgba(255, 107, 0, 0.40);
+  --border-accent-amber: rgba(255, 182, 147, 0.30);
+
+  /* Ember Accents & Gradients */
+  --accent-cyan: #ff6b00; /* Overridden primary accent to Ember Orange */
+  --accent-ember: #ff6b00;
+  --accent-ember-light: #ffb693;
+  --accent-tertiary-blue: #9ccaff;
+
+  --bg-glow-cyan: rgba(255, 107, 0, 0.18);
+  --bg-glow-violet: rgba(255, 182, 147, 0.12);
+
+  --gradient-primary: linear-gradient(135deg, #ff6b00 0%, #ffb693 100%);
+  --gradient-glow: linear-gradient(135deg, rgba(255, 107, 0, 0.25) 0%, rgba(255, 182, 147, 0.15) 100%);
+  --gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+
+  /* Typography */
+  --text-main: #e5e2e1;
+  --text-heading: #ffffff;
+  --text-muted: #c8c6c5;
+  --text-subtle: #a98a7d;
+  --font-heading: 'Oswald', sans-serif;
+  --font-body: 'Roboto', 'Plus Jakarta Sans', sans-serif;
+  --font-code: 'Fira Code', monospace;
+
+  /* Shadows & Depth */
+  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px -10px rgba(0, 0, 0, 0.7);
+  --glow-cyan: 0 0 25px rgba(255, 107, 0, 0.40);
+  --glow-violet: 0 0 25px rgba(255, 182, 147, 0.25);
+
+  /* Spacing & Radius (Tokens from uploaded DESIGN.md) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset & Global Canvas */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: 90px;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent accidental text cursor I-beam on static headings, badges, and layout UI */
+h1, h2, h3, h4, h5, h6, .section-badge, .section-title, .section-subtitle, nav, footer, .btn {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.btn, button, a, [role="button"] {
+  cursor: pointer !important;
+}
+
+/* Allow text cursor only inside input fields & textareas */
+input, textarea {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  cursor: text !important;
+}
+
+/* Atmosphere Glow Layer */
+.bg-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.bg-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at 50% 30%, black 0%, transparent 85%);
+}
+
+.glow-orb-cyan {
+  position: absolute;
+  top: 10%;
+  left: 15%;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--bg-glow-cyan) 0%, transparent 70%);
+  filter: blur(80px);
+  animation: orbFloat 18s ease-in-out infinite alternate;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.glow-orb-violet {
+  position: absolute;
+  top: 50%;
+  right: 15%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--bg-glow-violet) 0%, transparent 70%);
+  filter: blur(90px);
+  animation: orbFloat 22s ease-in-out infinite alternate-reverse;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+@keyframes orbFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(45px, -35px, 0) scale(1.08); }
+  100% { transform: translate3d(-35px, 45px, 0) scale(0.95); }
+}
+
+/* Layout Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+.section {
+  padding: 5.5rem 0;
+  position: relative;
+  z-index: 1;
+  scroll-margin-top: 90px;
+}
+
+/* Glassmorphism Card System */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-card);
+  pointer-events: none;
+}
+
+.glass-card-hover:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(255, 107, 0, 0.45);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg), 0 0 25px rgba(255, 107, 0, 0.25);
+}
+
+/* Typography Standards: Oswald Headings */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.section-title-wrapper {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 107, 0, 0.10);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-ember-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 620px;
+  margin: 0.6rem auto 0;
+  text-transform: none;
+  font-family: var(--font-body);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+  outline: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.btn-primary {
+  background: var(--accent-ember);
+  color: #0e0e0e;
+  box-shadow: 0 4px 20px rgba(255, 107, 0, 0.40);
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 107, 0, 0.60);
+  background: #ff7a1a;
+  color: #0e0e0e;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  backdrop-filter: blur(12px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--accent-ember);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-ember);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 768px) {
+  .section {
+    padding: 4.5rem 0;
+  }
+}
